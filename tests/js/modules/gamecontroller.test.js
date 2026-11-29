@@ -100,7 +100,8 @@ describe('GameController', () => {
 
         expect(controller.gameCompleted).toBe(true);
         expect(controller.hangman.isFullBodyDrawn()).toBe(true);
-        expect(document.getElementById('gameStatus').textContent).toBe('Game Lost!');
+        expect(document.getElementById('gameStatus').textContent)
+            .toBe('Game Lost! The phrase was: A List');
         expect(document.getElementById('gameStatus').classList.contains('loser')).toBe(true);
         expect(controller.sessionStatus.losses).toBe(1);
         expect(document.getElementById('sessionLosses').textContent).toBe('1');

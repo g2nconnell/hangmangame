@@ -56,6 +56,20 @@ describe('GamePhrase', () => {
         );
     });
 
+    it('allows hyphenated phrases to wrap after each hyphen', () => {
+        const gamePhrase = new GamePhrase('stick-in-the-mud', 'phraseDisplay');
+        const phraseWords = [...container.querySelectorAll('.phrase-word')];
+
+        expect(gamePhrase.getPhrase()).toBe('stick-in-the-mud');
+        expect(phraseWords).toHaveLength(4);
+        expect(phraseWords.map(word => [...word.children]
+            .map(letter => letter.querySelector('.flip-card-back').textContent)
+            .join(''))).toEqual(['STICK-', 'IN-', 'THE-', 'MUD']);
+        expect([...phraseWords[0].children]).toEqual(
+            gamePhrase.letterDisplays.slice(0, 6).map(display => display.element)
+        );
+    });
+
     it.each(['', 'hello; world', '123'])('rejects an invalid phrase: %s', phrase => {
         expect(() => new GamePhrase(phrase, 'phraseDisplay')).toThrow(TypeError);
     });

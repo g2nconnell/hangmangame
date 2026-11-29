@@ -1,6 +1,6 @@
 {
   "name": "hangmangame",
-  "version": "1.0.0",
+  "version": "1.0.4",
   "description": "Web app implementation of classic Hangman game",
   "keywords": [
     "game"

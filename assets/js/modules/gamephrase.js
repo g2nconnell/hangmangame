@@ -53,6 +53,9 @@ export class GamePhrase {
             }
 
             wordElement.appendChild(display.element);
+            if (display.getLetter() === '-') {
+                wordElement = null;
+            }
         }
     }
 
