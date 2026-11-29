@@ -3,7 +3,7 @@ import { LetterDisplay } from './letterdisplay.js';
 export class GamePhrase {
     /**
      * Creates a new GamePhrase instance for the given phrase.
-     * @param {string} phrase - A phrase containing letters, spaces, and !, -, ', or ?.
+     * @param {string} phrase - A phrase containing letters, spaces, and supported punctuation.
      * @param {string} wordDisplayContainerId - The ID of the container for the word display.
      * @throws {TypeError} If the phrase contains unsupported characters or no letters.
      * @example
@@ -19,13 +19,13 @@ export class GamePhrase {
 
     /**
      * Sets the phrase for the game.
-     * @param {string} phrase - A phrase containing letters, spaces, and !, -, ', or ?.
+     * @param {string} phrase - A phrase containing letters, spaces, and supported punctuation.
      * @throws {TypeError} If the phrase contains unsupported characters or no letters.
      */
     setPhrase(phrase) {
         console.log(`Phrase: ${phrase}`);
-        if (typeof phrase !== 'string' || !/^[a-z]+(?:[ !?'-]*[a-z]+)*[!?'-]*$/i.test(phrase)) {
-            throw new TypeError(`Bad phrase: ${phrase}. GamePhrase requires letters, spaces, and !, -, ', or ?.`);
+        if (typeof phrase !== 'string' || !/^[a-z]+(?:[ !?,'-]*[a-z]+)*[!?,'-]*$/i.test(phrase)) {
+            throw new TypeError(`Bad phrase: ${phrase}. GamePhrase requires letters, spaces, and supported punctuation.`);
         }
         this.phrase = phrase;
 
@@ -58,7 +58,7 @@ export class GamePhrase {
 
     /**
      * Resets the phrase with an animated transition.
-     * @param {string} phrase - A phrase containing letters, spaces, and !, -, ', or ?.
+     * @param {string} phrase - A phrase containing letters, spaces, and supported punctuation.
      * @throws {TypeError} If the phrase contains unsupported characters or no letters.
      */
     reset(phrase) {
@@ -114,13 +114,13 @@ export class GamePhrase {
 
     /**
      * Checks whether a guess matches the current phrase.
-     * @param {string} guess - A guess containing letters, spaces, and !, -, ', or ?.
+     * @param {string} guess - A guess containing letters, spaces, and supported punctuation.
      * @returns {boolean} Whether the guess matches the phrase.
      * @throws {TypeError} If the guess contains unsupported characters.
      */
     guessPhrase(guess) {
-        if (typeof guess !== 'string' || !/^[a-z]+(?:[ !?'-]*[a-z]+)*[!?'-]*$/i.test(guess)) {
-            throw new TypeError("guessPhrase requires letters, spaces, and !, -, ', or ?.");
+        if (typeof guess !== 'string' || !/^[a-z]+(?:[ !?,'-]*[a-z]+)*[!?,'-]*$/i.test(guess)) {
+            throw new TypeError("guessPhrase requires letters, spaces, and supported punctuation.");
         }
         return guess.toLowerCase() === this.phrase.toLowerCase();
     }

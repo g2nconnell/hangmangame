@@ -29,6 +29,14 @@ describe('GamePhrase', () => {
         expect(gamePhrase.letterDisplays[2].isRevealed()).toBe(true);
     });
 
+    it('accepts and reveals commas in phrases', () => {
+        const gamePhrase = new GamePhrase('Hello, world!', 'phraseDisplay');
+
+        expect(gamePhrase.getPhrase()).toBe('Hello, world!');
+        expect(gamePhrase.letterDisplays[5].getLetter()).toBe(',');
+        expect(gamePhrase.letterDisplays[5].isRevealed()).toBe(true);
+    });
+
     it('renders each word as a single group and keeps spaces between groups', () => {
         const gamePhrase = new GamePhrase('Hello world!', 'phraseDisplay');
         const renderedPhrase = document.createElement('div');
@@ -48,7 +56,7 @@ describe('GamePhrase', () => {
         );
     });
 
-    it.each(['', 'hello, world', '123'])('rejects an invalid phrase: %s', phrase => {
+    it.each(['', 'hello; world', '123'])('rejects an invalid phrase: %s', phrase => {
         expect(() => new GamePhrase(phrase, 'phraseDisplay')).toThrow(TypeError);
     });
 
@@ -75,7 +83,9 @@ describe('GamePhrase', () => {
 
         expect(gamePhrase.guessPhrase('hELLo WORLD!')).toBe(true);
         expect(gamePhrase.guessPhrase('hello there!')).toBe(false);
-        expect(() => gamePhrase.guessPhrase('hello, world!')).toThrow(TypeError);
+        expect(() => gamePhrase.guessPhrase('hello; world!')).toThrow(TypeError);
+        expect(new GamePhrase('hello, world!', 'phraseDisplay').guessPhrase('HELLO, WORLD!'))
+            .toBe(true);
     });
 
     it('replaces the phrase after its leave animation and enters after the delay', () => {

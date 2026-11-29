@@ -10,8 +10,8 @@ export class LetterDisplay {
      * display.getLetter(); // Returns 'A'
      */
     constructor(letter) {
-        if (typeof letter !== 'string' || !/^(?:[a-z]|[ !?'-])$/i.test(letter)) {
-            throw new TypeError("LetterDisplay requires a letter, space, or !, -, ', or ?.");
+        if (typeof letter !== 'string' || !/^(?:[a-z]|[ !?,'-])$/i.test(letter)) {
+            throw new TypeError('LetterDisplay requires a letter, space, or supported punctuation.');
         }
 
         this.letter = letter.toUpperCase();
@@ -41,7 +41,7 @@ export class LetterDisplay {
         if (this.letter === ' ') {
             this.element.classList.add('letter-display--space');
         }
-        if (/^[!?'-]$/i.test(this.letter)) {
+        if (/^[!?,'-]$/i.test(this.letter)) {
             this.element.classList.add('letter-display--punctuation');
         }
         this.reset();
