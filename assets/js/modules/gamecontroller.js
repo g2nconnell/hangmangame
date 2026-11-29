@@ -134,7 +134,7 @@ export class GameController {
     gameLost() {
         this.hangman.drawHead(true);
         const gameStatusText = document.getElementById(this.statusIds.gameStatus);
-        gameStatusText.textContent = "Game Lost!";
+        gameStatusText.textContent = `Game Lost! The phrase was: ${this.gamePhrase.getPhrase()}`;
         gameStatusText.classList.add('loser');
         this.gameCompleted = true;
         this.sessionStatus.losses++;
