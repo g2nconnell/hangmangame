@@ -19,6 +19,7 @@ describe('LetterDisplay', () => {
         ['-', 'letter-display--punctuation'],
         ["'", 'letter-display--punctuation'],
         ['?', 'letter-display--punctuation'],
+        [',', 'letter-display--punctuation'],
     ])('starts the character %s revealed as non-letter content', (character, className) => {
         const display = new LetterDisplay(character);
 
