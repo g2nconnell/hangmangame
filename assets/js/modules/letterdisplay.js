@@ -1,7 +1,7 @@
 export class LetterDisplay {
     /**
      * Creates a new LetterDisplay instance for the given letter.
-     * @param {string} letter - A letter, space, or supported punctuation character.
+     * @param {string} letter - A letter, digit, space, or supported punctuation character.
      * @throws {TypeError} If the provided value is not a supported single character.
      * @example
      * const display = new LetterDisplay('a');
@@ -10,8 +10,8 @@ export class LetterDisplay {
      * display.getLetter(); // Returns 'A'
      */
     constructor(letter) {
-        if (typeof letter !== 'string' || !/^(?:[a-z]|[ !?,'-])$/i.test(letter)) {
-            throw new TypeError('LetterDisplay requires a letter, space, or supported punctuation.');
+        if (typeof letter !== 'string' || !/^(?:[a-z0-9]|[ !?,'():;"-])$/i.test(letter)) {
+            throw new TypeError('LetterDisplay requires a letter, digit, space, or supported punctuation.');
         }
 
         this.letter = letter.toUpperCase();
@@ -41,7 +41,7 @@ export class LetterDisplay {
         if (this.letter === ' ') {
             this.element.classList.add('letter-display--space');
         }
-        if (/^[!?,'-]$/i.test(this.letter)) {
+        if (/^[!?,'():;"-]$/i.test(this.letter)) {
             this.element.classList.add('letter-display--punctuation');
         }
         this.reset();
@@ -78,7 +78,7 @@ export class LetterDisplay {
      * Resets the letter display.
      */
     reset() {
-        this.revealed = !/^[a-z]$/i.test(this.letter);
+        this.revealed = !/^[a-z0-9]$/i.test(this.letter);
         this.element.classList.toggle('flip-card-flip', this.revealed);
     }
 }

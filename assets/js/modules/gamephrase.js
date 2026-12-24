@@ -3,7 +3,7 @@ import { LetterDisplay } from './letterdisplay.js';
 export class GamePhrase {
     /**
      * Creates a new GamePhrase instance for the given phrase.
-     * @param {string} phrase - A phrase containing letters, spaces, and supported punctuation.
+     * @param {string} phrase - A phrase containing letters, digits, spaces, and supported punctuation.
      * @param {string} wordDisplayContainerId - The ID of the container for the word display.
      * @throws {TypeError} If the phrase contains unsupported characters or no letters.
      * @example
@@ -19,13 +19,13 @@ export class GamePhrase {
 
     /**
      * Sets the phrase for the game.
-     * @param {string} phrase - A phrase containing letters, spaces, and supported punctuation.
+     * @param {string} phrase - A phrase containing letters, digits, spaces, and supported punctuation.
      * @throws {TypeError} If the phrase contains unsupported characters or no letters.
      */
     setPhrase(phrase) {
         console.log(`Phrase: ${phrase}`);
-        if (typeof phrase !== 'string' || !/^[a-z]+(?:[ !?,'-]*[a-z]+)*[!?,'-]*$/i.test(phrase)) {
-            throw new TypeError(`Bad phrase: ${phrase}. GamePhrase requires letters, spaces, and supported punctuation.`);
+        if (typeof phrase !== 'string' || !/^[a-z0-9]+(?:[ !?,'():;"-]*[a-z0-9]+)*[!?,'():;"-]*$/i.test(phrase)) {
+            throw new TypeError(`Bad phrase: ${phrase}. GamePhrase requires letters, digits, spaces, and supported punctuation.`);
         }
         this.phrase = phrase;
 
@@ -61,7 +61,7 @@ export class GamePhrase {
 
     /**
      * Resets the phrase with an animated transition.
-     * @param {string} phrase - A phrase containing letters, spaces, and supported punctuation.
+     * @param {string} phrase - A phrase containing letters, digits, spaces, and supported punctuation.
      * @throws {TypeError} If the phrase contains unsupported characters or no letters.
      */
     reset(phrase) {
@@ -95,13 +95,13 @@ export class GamePhrase {
 
     /**
      * Reveals all matching letters in the phrase.
-     * @param {string} letter - A single letter to find.
+     * @param {string} letter - A single letter or digit to find.
      * @returns {boolean} Whether a matching letter was found.
      * @throws {TypeError} If the letter is not a single letter.
      */
     findLetter(letter) {
-        if (typeof letter !== 'string' || !/^[a-z]$/i.test(letter)) {
-            throw new TypeError('findLetter requires a single letter.');
+        if (typeof letter !== 'string' || !/^[a-z0-9]$/i.test(letter)) {
+            throw new TypeError('findLetter requires a single letter or digit.');
         }
         let found = false;
 
@@ -117,13 +117,13 @@ export class GamePhrase {
 
     /**
      * Checks whether a guess matches the current phrase.
-     * @param {string} guess - A guess containing letters, spaces, and supported punctuation.
+     * @param {string} guess - A guess containing letters, digits, spaces, and supported punctuation.
      * @returns {boolean} Whether the guess matches the phrase.
      * @throws {TypeError} If the guess contains unsupported characters.
      */
     guessPhrase(guess) {
-        if (typeof guess !== 'string' || !/^[a-z]+(?:[ !?,'-]*[a-z]+)*[!?,'-]*$/i.test(guess)) {
-            throw new TypeError("guessPhrase requires letters, spaces, and supported punctuation.");
+        if (typeof guess !== 'string' || !/^[a-z0-9]+(?:[ !?,'():;"-]*[a-z0-9]+)*[!?,'():;"-]*$/i.test(guess)) {
+            throw new TypeError("guessPhrase requires letters, digits, spaces, and supported punctuation.");
         }
         return guess.toLowerCase() === this.phrase.toLowerCase();
     }

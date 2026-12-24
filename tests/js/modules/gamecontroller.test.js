@@ -56,8 +56,10 @@ describe('GameController', () => {
         const controller = createController();
 
         expect(controller.gamePhrase.getPhrase()).toBe('A List');
-        expect(controller.letterChoices).toHaveLength(26);
-        expect(document.querySelectorAll('#lettersUsed button')).toHaveLength(26);
+        expect(controller.letterChoices).toHaveLength(36);
+        expect(document.querySelectorAll('#lettersUsed button')).toHaveLength(36);
+        expect(controller.letterChoices.slice(-10).map(choice => choice.letter))
+            .toEqual(['0', '1', '2', '3', '4', '5', '6', '7', '8', '9']);
         expect(document.getElementById('sessionWins').textContent).toBe('2');
         expect(document.getElementById('sessionLosses').textContent).toBe('3');
         expect(controller.gameCompleted).toBe(false);
@@ -89,6 +91,17 @@ describe('GameController', () => {
             losses: 0,
         });
         expect(controller.letterChoices.every(choice => choice.button.disabled)).toBe(true);
+    });
+
+    it('wins when all letters and digits in the phrase are guessed', () => {
+        PhraseDataManager.prototype.getPhrase.mockReturnValue('A1');
+        const controller = createController();
+
+        clickLetter(controller, 'A');
+        clickLetter(controller, '1');
+
+        expect(controller.gameCompleted).toBe(true);
+        expect(document.getElementById('gameStatus').textContent).toBe('Game Won!');
     });
 
     it('records a loss after the hangman is completed', () => {
