@@ -20,6 +20,11 @@ describe('LetterDisplay', () => {
         ["'", 'letter-display--punctuation'],
         ['?', 'letter-display--punctuation'],
         [',', 'letter-display--punctuation'],
+        ['(', 'letter-display--punctuation'],
+        [')', 'letter-display--punctuation'],
+        [';', 'letter-display--punctuation'],
+        [':', 'letter-display--punctuation'],
+        ['"', 'letter-display--punctuation'],
     ])('starts the character %s revealed as non-letter content', (character, className) => {
         const display = new LetterDisplay(character);
 
@@ -28,8 +33,19 @@ describe('LetterDisplay', () => {
         expect(display.element.classList.contains('flip-card-flip')).toBe(true);
     });
 
-    it.each(['', 'ab', '1', 'é', null, 2])('rejects invalid input: %s', letter => {
+    it.each(['', 'ab', 'é', null, 2])('rejects invalid input: %s', letter => {
         expect(() => new LetterDisplay(letter)).toThrow(TypeError);
+    });
+
+    it('keeps digits hidden until guessed', () => {
+        const display = new LetterDisplay('7');
+
+        expect(display.getLetter()).toBe('7');
+        expect(display.isRevealed()).toBe(false);
+        display.showLetter();
+        expect(display.isRevealed()).toBe(true);
+        display.reset();
+        expect(display.isRevealed()).toBe(false);
     });
 
     it('reveals the letter when shown', () => {

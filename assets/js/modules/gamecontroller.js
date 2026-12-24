@@ -44,7 +44,7 @@ export class GameController {
         this.gameCompleted = false;
         this.hangman = new Hangman('hangmanCanvas');
         this.phraseDataManager = new PhraseDataManager();
-        this.letterChoices = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
+        this.letterChoices = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'
             .split('')
             .map(letter => new LetterChoice(letter));
         this.gamePhrase = new GamePhrase(this.getPhrase(), wordDisplayContainerId);

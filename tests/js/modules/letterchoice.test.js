@@ -14,8 +14,16 @@ describe('LetterChoice', () => {
         expect(choice.button.disabled).toBe(false);
     });
 
-    it.each(['', 'ab', '1', 'é', null, 2])('rejects invalid input: %s', letter => {
+    it.each(['', 'ab', 'é', null, 2])('rejects invalid input: %s', letter => {
         expect(() => new LetterChoice(letter)).toThrow(TypeError);
+    });
+
+    it('creates a guess button for a digit', () => {
+        const choice = new LetterChoice('7');
+
+        expect(choice.letter).toBe('7');
+        expect(choice.button.textContent).toBe('7');
+        expect(choice.button.getAttribute('aria-label')).toBe('7');
     });
 
     it('dispatches a bubbling letterchoice event and marks the button used', () => {

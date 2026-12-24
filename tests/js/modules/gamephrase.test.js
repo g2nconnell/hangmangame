@@ -37,6 +37,32 @@ describe('GamePhrase', () => {
         expect(gamePhrase.letterDisplays[5].isRevealed()).toBe(true);
     });
 
+    it('accepts guessable digits and automatically reveals supported punctuation', () => {
+        const gamePhrase = new GamePhrase('42 (Life); 9:!', 'phraseDisplay');
+
+        expect(gamePhrase.letterDisplays[0].getLetter()).toBe('4');
+        expect(gamePhrase.letterDisplays[0].isRevealed()).toBe(false);
+        expect(gamePhrase.letterDisplays[3].getLetter()).toBe('(');
+        expect(gamePhrase.letterDisplays[3].isRevealed()).toBe(true);
+        expect(gamePhrase.letterDisplays[9].getLetter()).toBe(';');
+        expect(gamePhrase.letterDisplays[9].isRevealed()).toBe(true);
+        expect(gamePhrase.letterDisplays[12].getLetter()).toBe(':');
+        expect(gamePhrase.letterDisplays[12].isRevealed()).toBe(true);
+        expect(gamePhrase.guessPhrase('42 (life); 9:!')).toBe(true);
+
+        expect(gamePhrase.findLetter('9')).toBe(true);
+        expect(gamePhrase.letterDisplays[10].isRevealed()).toBe(true);
+    });
+
+    it('accepts and automatically reveals double quotes in phrases', () => {
+        const gamePhrase = new GamePhrase('There\'s no "I" in "Team"', 'phraseDisplay');
+        const quoteDisplays = gamePhrase.letterDisplays.filter(display => display.getLetter() === '"');
+
+        expect(quoteDisplays).toHaveLength(4);
+        expect(quoteDisplays.every(display => display.isRevealed())).toBe(true);
+        expect(gamePhrase.guessPhrase('There\'s no "I" in "Team"')).toBe(true);
+    });
+
     it('renders each word as a single group and keeps spaces between groups', () => {
         const gamePhrase = new GamePhrase('Hello world!', 'phraseDisplay');
         const renderedPhrase = document.createElement('div');
@@ -70,8 +96,16 @@ describe('GamePhrase', () => {
         );
     });
 
-    it.each(['', 'hello; world', '123'])('rejects an invalid phrase: %s', phrase => {
+    it.each(['', '.hello', 'hello. world'])('rejects an invalid phrase: %s', phrase => {
         expect(() => new GamePhrase(phrase, 'phraseDisplay')).toThrow(TypeError);
+    });
+
+    it('accepts a phrase containing only digits', () => {
+        const gamePhrase = new GamePhrase('123', 'phraseDisplay');
+
+        expect(gamePhrase.letterDisplays.every(display => !display.isRevealed())).toBe(true);
+        expect(gamePhrase.findLetter('2')).toBe(true);
+        expect(gamePhrase.letterDisplays[1].isRevealed()).toBe(true);
     });
 
     it('reveals every matching letter and reports completion', () => {
@@ -85,11 +119,11 @@ describe('GamePhrase', () => {
         expect(gamePhrase.isComplete()).toBe(true);
     });
 
-    it('rejects guesses that are not a single letter', () => {
+    it('rejects guesses that are not a single letter or digit', () => {
         const gamePhrase = new GamePhrase('hello', 'phraseDisplay');
 
         expect(() => gamePhrase.findLetter('ab')).toThrow(TypeError);
-        expect(() => gamePhrase.findLetter('1')).toThrow(TypeError);
+        expect(() => gamePhrase.findLetter('!')).toThrow(TypeError);
     });
 
     it('compares valid full-phrase guesses without regard to case', () => {
@@ -97,7 +131,8 @@ describe('GamePhrase', () => {
 
         expect(gamePhrase.guessPhrase('hELLo WORLD!')).toBe(true);
         expect(gamePhrase.guessPhrase('hello there!')).toBe(false);
-        expect(() => gamePhrase.guessPhrase('hello; world!')).toThrow(TypeError);
+        expect(gamePhrase.guessPhrase('hello; world!')).toBe(false);
+        expect(() => gamePhrase.guessPhrase('hello. world!')).toThrow(TypeError);
         expect(new GamePhrase('hello, world!', 'phraseDisplay').guessPhrase('HELLO, WORLD!'))
             .toBe(true);
     });
