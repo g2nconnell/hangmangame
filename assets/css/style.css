@@ -198,7 +198,20 @@ span#sessionLossesText {
   margin-bottom: 50px;
 }
 
+.game-brand {
+  display: flex;
+  align-items: center;
+}
+
+.game-brand-icon {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  flex: none;
+}
+
 .game-logo {
+  margin: 20px 0 20px 12px;
   font-size: 1.5rem;
   font-weight: bold;
   text-transform: uppercase;
