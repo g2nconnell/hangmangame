@@ -49,10 +49,19 @@
     div#gameBoard {
         display: flex;
         flex-wrap: wrap;
+        align-items: flex-start;
         padding: 12px;
     }
 
+    div#statusPart {
+        box-sizing: border-box;
+        width: 68%;
+        margin-right: 2%;
+    }
+
     div#textPart {
+        box-sizing: border-box;
+        order: 2;
         width: 100%;
         max-width: none;
         margin-right: 0;
@@ -106,8 +115,15 @@
     }
 
     div#drawingPart {
-        width: 100%;
+        box-sizing: border-box;
+        order: 1;
+        width: 30%;
         text-align: center;
+    }
+
+    div#gameControls {
+        order: 3;
+        width: 100%;
     }
 
     div#sessionStatus {
@@ -121,8 +137,8 @@
     }
 
     canvas#hangmanCanvas {
-        margin-top: 20px;
-        max-width: 300px;
+        margin-top: 0;
+        max-width: 160px;
         width: 100%;
         height: auto;
     }
